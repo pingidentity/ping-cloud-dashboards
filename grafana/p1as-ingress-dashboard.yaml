@@ -499,7 +499,7 @@ spec:
             "type": "prometheus",
             "uid": "P1809F7CD0C75ACF3"
           },
-          "description": "Shows the average upstream latency for all ingress requests forwarded to backend services. Useful for detecting backend slowness, routing delays, and saturation under load.",
+          "description": "Shows the time spent receiving the response from the upstream server (from first byte to fully received, header and body), grouped by service. This is upstream-side latency, not full client round-trip time \u2014 see \"Average Response Time - by Method & Status\" for end-to-end. Useful for detecting backend slowness, routing delays, and saturation under load.",
           "fieldConfig": {
             "defaults": {
               "color": {
@@ -589,13 +589,13 @@ spec:
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "clamp_min(\n  (\n    sum by (service) (\n      rate(nginx_ingress_controller_ingress_upstream_latency_seconds_sum{\n        ingress=\"$ingressName\",\n        k8s_cluster_name=~\"$cluster_name\"\n      }[5m])\n    )\n    /\n    clamp_min(\n      sum by (service) (\n        rate(nginx_ingress_controller_ingress_upstream_latency_seconds_count{\n          ingress=\"$ingressName\",\n          k8s_cluster_name=~\"$cluster_name\"\n        }[5m])\n      ),\n      1\n    )\n  ) * 1000,\n  0\n)\n\n",
+              "expr": "clamp_min(\n  (\n    sum by (service) (\n      rate(nginx_ingress_controller_response_duration_seconds_sum{\n        ingress=\"$ingressName\",\n        k8s_cluster_name=~\"$cluster_name\"\n      }[5m])\n    )\n    /\n    clamp_min(\n      sum by (service) (\n        rate(nginx_ingress_controller_response_duration_seconds_count{\n          ingress=\"$ingressName\",\n          k8s_cluster_name=~\"$cluster_name\"\n        }[5m])\n      ),\n      1\n    )\n  ) * 1000,\n  0\n)\n\n",
               "legendFormat": "__auto",
               "range": true,
               "refId": "A"
             }
           ],
-          "title": "Average upstream latency - by Service",
+          "title": "Average Response Duration — by Service",
           "type": "timeseries"
         },
         {
