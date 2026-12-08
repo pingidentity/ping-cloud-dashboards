@@ -4,11 +4,13 @@
 
 - FluentBit: Add Grafana Dashboard
 - Fix Volume Autoscaler Grafana panel showing wrong version due to hardcoded version string in upstream app
+- Fix ingress usage Grafana dashboard for the metric removed in newer ingress-nginx images: the upstream latency panel now uses `nginx_ingress_controller_connect_duration_seconds`
 
 _Changes_
 
 - [X] PDO-9375 FluentBit: Add Grafana Dashboard
 - [X] PDO-11865 Grafana: Volume Autoscaler Version panel shows incorrect version
+- [X] PDO-12673 Grafana: Update p1as ingress dashboard as upstream latency metric is removed in latest nginx images
 
 ### 2.0.1.0
 
